@@ -1,2 +1,0 @@
-Place your custom love song MP3 in this folder and name it 'song.mp3'.
-If you choose a different name, make sure to update the AUDIO_FILE_PATH variable at the top of app.js!
