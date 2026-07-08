@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To You, With Love ❤️</title>
+
+  <!-- Modern Fonts from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Outfit:wght@300;400;600;800&display=swap"
+    rel="stylesheet">
+
+  <!-- Custom Styling -->
+  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💌</text></svg>">
+
+  <!-- HTML2PDF library for premium PDF generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"
+    integrity="sha512-Ap25qiVKvHBIwEsAEQbH0s1AqLgdBofecyIT3Qp7Kx39O9E7UqE0/vUds1Qv65YyS0hQc98XN0q6vXpUvQ=="
+    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+  <!-- Supabase Client -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="app.js?v=4" defer></script>
+</head>
+
+<body>
+
+  <!-- ========================================== -->
+  <!-- 8. Floating Heart Particles Overlay       -->
+  <!-- ========================================== -->
+  <div id="heart-container"></div>
+
+  <!-- ========================================== -->
+  <!-- 1. Passcode Lock Screen                    -->
+  <!-- ========================================== -->
+  <div id="lock-screen" class="active">
+    <div class="lock-screen-content">
+      <!-- Animated Lock Icon -->
+      <div class="lock-icon-container">
+        <svg class="lock-svg" viewBox="0 0 24 24" width="64" height="64">
+          <path class="lock-shackle" d="M6 10V7a6 6 0 0 1 12 0v3" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" />
+          <rect class="lock-body" x="3" y="10" width="18" height="11" rx="3" fill="currentColor" />
+          <circle cx="12" cy="15" r="1.5" fill="var(--bg-cream)" />
+          <path d="M12 16.5v2" stroke="var(--bg-cream)" stroke-width="1.5" stroke-linecap="round" />
+        </svg>
+      </div>
+
+      <h1 class="lock-title">Enter Passcode</h1>
+      <p class="lock-hint">Input the day we became official to unlock ❤️</p>
+
+      <!-- Dots Indicator (4 digits) -->
+      <div class="passcode-dots">
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+      </div>
+
+      <!-- Numeric Passcode Keypad -->
+      <div class="keypad">
+        <button class="key-btn" data-val="1">1</button>
+        <button class="key-btn" data-val="2">2</button>
+        <button class="key-btn" data-val="3">3</button>
+        <button class="key-btn" data-val="4">4</button>
+        <button class="key-btn" data-val="5">5</button>
+        <button class="key-btn" data-val="6">6</button>
+        <button class="key-btn" data-val="7">7</button>
+        <button class="key-btn" data-val="8">8</button>
+        <button class="key-btn" data-val="9">9</button>
+        <button class="key-btn action-btn" data-val="clear">Clear</button>
+        <button class="key-btn" data-val="0">0</button>
+        <button class="key-btn action-btn" data-val="backspace">⌫</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- Main Interactive Website Content           -->
+  <!-- ========================================== -->
+  <main id="main-content">
+
+    <!-- Global Back Button -->
+    <button class="back-btn" id="global-back-btn" style="display: none;" title="Go Back">
+      <svg viewBox="0 0 24 24" width="28" height="28">
+        <path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"
+          d="M15 19l-7-7 7-7" />
+      </svg>
+    </button>
+
+    <!-- Cozy Page Header -->
+    <header class="main-header">
+      <h2 class="header-subtitle">A special delivery for you...</h2>
+      <h1 class="header-title">To You, With Love</h1>
+
+      <!-- [EDITABLE STICKER PLACEHOLDER 3: Near Header Title] -->
+      <div class="sticker-placeholder header-sticker" id="sticker-ph-3">
+        <img src="assets/images/Sticker 3.png" alt="Sticker 3">
+      </div>
+    </header>
+
+    <!-- ========================================== -->
+    <!-- STEP 1: Sticky Note Pop-up                 -->
+    <!-- ========================================== -->
+    <div class="story-step active" id="step-1">
+
+      <section class="section-sticky-note">
+        <div class="sticky-note" id="love-sticky-note">
+          <!-- [EDITABLE STICKER PLACEHOLDER 1: Scrapbook Top-Left near note] -->
+          <div class="sticker-placeholder scrapbook-sticker-1" id="sticker-ph-1" title="I love you">
+            <img src="assets/images/Sticker 1.png" alt="Sticker 1">
+          </div>
+          <div class="sticky-tape"></div>
+
+
+          <!-- Editable Message Box -->
+          <div class="sticky-note-content" id="editable-sticky-text">
+            <p class="handwritten">Hi baby!</p>
+            <p class="handwritten">Happy 1st Monthsary! ❤️ I wanted to make you something unique that would show you how
+              much you mean to me. I hope this makes you smile today!</p>
+            <p class="handwritten-sig">— Yours always</p>
+          </div>
+
+          <!-- [EDITABLE STICKER PLACEHOLDER 4: Beside the Sticky Note] -->
+          <div class="sticker-placeholder note-side-sticker" id="sticker-ph-4">
+            <img src="assets/images/Sticker 4.png" alt="Sticker 4">
+          </div>
+        </div>
+      </section>
+
+      <!-- Navigation for Step 1 -->
+      <div class="step-navigation delayed-fade-in">
+        <button class="next-step-btn" data-next="2">
+          <span>Open My Letter</span> <span class="heart-arrow">❤️➔</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- STEP 2: Interactive Love Letter            -->
+    <!-- ========================================== -->
+    <div class="story-step" id="step-2">
+
+      <!-- [EDITABLE STICKER PLACEHOLDER 2: Scrapbook Top-Right near envelope] -->
+      <div class="sticker-placeholder scrapbook-sticker-2" id="sticker-ph-2" title="Sticker2">
+        <img src="assets/images/Sticker 2.jpg" alt="Sticker 2">
+      </div>
+
+      <section class="section-envelope">
+        <!-- [EDITABLE STICKER PLACEHOLDER 5: Around the Envelope Area] -->
+        <div class="sticker-placeholder envelope-left-sticker" id="sticker-ph-5">
+          <img src="assets/images/Sticker 5.png" alt="Sticker 5">
+        </div>
+
+        <!-- The Interactive Envelope Container -->
+        <div class="envelope-wrapper">
+          <div class="envelope" id="love-envelope">
+            <!-- Inner Shadow / Pocket Back Layer -->
+            <div class="envelope-pocket"></div>
+
+            <!-- The Letter that Slides Out -->
+            <div class="letter-sheet" id="love-letter">
+              <div class="letter-paper">
+                <!-- [EDITABLE STICKER PLACEHOLDER 6: Near Letter Title] -->
+                <div class="sticker-placeholder letter-top-sticker" id="sticker-ph-6">
+                  <img src="assets/images/Sticker 6.png" alt="Sticker 6">
+                </div>
+
+                <!-- Letter Heading -->
+                <h2 class="letter-title" id="dynamic-greeting">My Dearest Love,</h2>
+
+                <!-- Letter Content Section -->
+                <div class="letter-content-text" id="pdf-letter-content">
+                  <div id="dynamic-letter-body">
+                    <p>From the moment you came into my life, everything became a little brighter, warmer, and
+                      infinitely
+                      more beautiful. Writing this to you brings back all the sweet memories we've shared so far—the
+                      laughter, the quiet comfort of your presence, and all the tiny moments that have quietly become my
+                      absolute favorite parts of every day.</p>
+
+                    <p>I find myself constantly amazed by how lucky I am to have you. You have this incredible way of
+                      making even the simplest days feel full of adventure. Your smile remains my favorite sight, and
+                      your
+                      voice is the sweetest sound I know. I love how considerate, playful, and genuinely wonderful you
+                      are
+                      to me.</p>
+
+                    <p>I know we are just beginning our beautiful story together, but with every passing day, my love
+                      for
+                      you grows deeper. You are my favorite hello and my hardest goodbye. No matter where life takes us,
+                      I
+                      want to be right there by your side, holding your hand, sharing your dreams, and loving you more
+                      than the day before.</p>
+
+                    <p>This little letter is a reminder of my love that you can keep and check whenever you're feeling
+                      down, or whenever you want to be reminded of how deeply you are adored.</p>
+                  </div>
+
+                  <p class="letter-closing" id="dynamic-closing">With all my love and a million hugs,</p>
+                  <p class="letter-signature" id="dynamic-signature">Yours ❤️</p>
+
+                  <!-- 4. Download Letter as PDF Button -->
+                  <div class="button-container" style="margin-top: 2rem; text-align: center;">
+                    <button class="action-btn pdf-btn disabled" id="download-pdf-btn" disabled>
+                      <span>📄 Download Letter as PDF</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Envelope Front Body Left/Right Folding style -->
+            <div class="envelope-front"></div>
+
+            <!-- Envelope Flap (Top Layer) -->
+            <div class="envelope-flap" id="envelope-flap"></div>
+          </div>
+        </div>
+
+        <!-- Interactive Helper Tip (Updated for Upward Gesture) -->
+        <p class="envelope-tip" id="envelope-tip-text">Drag up or click the envelope flap to open it! ✨</p>
+      </section>
+
+      <!-- Navigation for Step 2 (Revealed after envelope opened) -->
+      <div class="step-navigation" id="step-2-nav" style="display: none;">
+        <button class="next-step-btn" data-next="3">
+          <span>See Surprise Photo</span> <span class="heart-arrow">❤️➔</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- STEP 3: Surprise Photo                     -->
+    <!-- ========================================== -->
+    <div class="story-step" id="step-3">
+
+      <section class="section-photo-trigger">
+        <div class="photo-card-wrapper">
+          <div class="photo-trigger-card" id="camera-trigger">
+            <div class="camera-icon">
+              <svg viewBox="0 0 24 24" width="48" height="48">
+                <path fill="currentColor"
+                  d="M4 4h3l2-2h6l2 2h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm8 3a6 6 0 1 0 0 12 6 6 0 0 0 0-12zm0 2a4 4 0 1 1 0 8 4 4 0 0 1 0-8z" />
+              </svg>
+            </div>
+            <h3>Open a Surprise Photo 📸</h3>
+            <p>Click the camera to unlock a secret image just for you!</p>
+
+            <!-- [EDITABLE STICKER PLACEHOLDER 7: Near Surprise Photo Section] -->
+            <div class="sticker-placeholder camera-sticker" id="sticker-ph-7">
+              <img src="assets/images/Sticker 7.png" alt="Sticker ">
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Navigation for Step 3 (Revealed after photo modal is closed) -->
+    <div class="step-navigation" id="step-3-nav" style="display: none;">
+      <button class="next-step-btn" data-next="4">
+        <span>A Song For You</span> <span class="heart-arrow">❤️➔</span>
+      </button>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- STEP 4: Music Player                       -->
+    <!-- ========================================== -->
+    <div class="story-step" id="step-4">
+      <section class="section-music">
+
+        <!-- Premium Cozy Music Player -->
+        <div class="music-player-container">
+          <!-- Cover Art -->
+          <video class="vinyl-video" id="vinyl-video" autoplay loop muted playsinline webkit-playsinline>
+            <source src="assets/video/honeybee_vinyl_record.mp4" type="video/mp4">
+          </video>
+
+          <!-- Song Info -->
+          <div class="song-info">
+            <h3 class="song-title">Honeybee</h3>
+            <p class="song-artist">Olivia Rodrigo</p>
+          </div>
+
+          <!-- Progress Bar Wrapper -->
+          <div class="progress-bar-wrapper">
+            <span class="time-label" id="current-time">0:00</span>
+            <div class="progress-container" id="progress-container">
+              <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            <span class="time-label" id="duration-time">0:00</span>
+          </div>
+
+          <!-- Player Controls -->
+          <div class="player-controls-premium">
+            <button class="play-trigger-btn" id="play-pause-btn" title="Play/Pause">
+              <!-- Inline SVG Play Icon -->
+              <svg id="play-icon" viewBox="0 0 24 24" width="32" height="32" fill="currentColor">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+              <!-- Inline SVG Pause Icon -->
+              <svg id="pause-icon" viewBox="0 0 24 24" width="32" height="32" fill="currentColor"
+                style="display: none;">
+                <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
+              </svg>
+            </button>
+          </div>
+
+          <audio id="bg-audio"></audio>
+        </div>
+
+        <div class="lyrics-container" id="lyrics-container">
+          <!-- Lyrics will be injected here -->
+          <p class="lyric-line active">Waiting for the music to start...</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- Footer decoration -->
+    <footer class="main-footer">
+      <p>Made with love, forever and always. <span id="admin-trigger" style="cursor: pointer;"
+          title="I love you">❤️</span></p>
+
+      <!-- [EDITABLE STICKER PLACEHOLDER 9: Footer Corner] -->
+      <div class="sticker-placeholder footer-sticker" id="sticker-ph-9">
+        <img src="assets/images/Sticker 9.png" alt="Sticker 9">
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- Surprise Photo Scratch Modal -->
+  <div id="photo-modal" class="modal">
+    <div class="modal-overlay" id="modal-overlay-close"></div>
+    <div class="modal-content">
+      <button class="close-modal-btn" id="close-modal-btn">×</button>
+
+      <h2>Surprise Photo 📸</h2>
+      <p class="modal-desc" id="photo-modal-desc">
+        I know you always miss me, so here's an undisclosed picture of me so you wouldn't miss me that much. It's a pic
+        I took last year, but no one has seen it yet... well except for you because I'm showing it to you now. ❤️
+      </p>
+
+      <!-- Photo Gallery Container -->
+      <div class="photo-gallery" id="photo-gallery-container">
+
+        <!-- First Photo (Surprise) -->
+        <div class="gallery-item" id="gallery-item-1">
+          <!-- Scratch Card Area -->
+          <div class="scratch-container" id="photo-scratch-container">
+            <img class="scratch-image" id="surprise-img-el" src="assets/images/surprise_photo.png"
+              alt="Surprise Picture">
+            <canvas id="scratch-canvas" class="scratch-canvas"></canvas>
+
+            <!-- Scratch Tip overlay -->
+            <div class="scratch-instruction-overlay" id="scratch-tip-1">
+              <span>Scratch with your mouse or finger to reveal! ✨</span>
+            </div>
+          </div>
+
+          <div class="modal-actions" id="action-1-container" style="display: none; margin-top: 1rem;">
+            <a class="action-btn download-btn" id="download-photo-btn" href="#" download="surprise_photo.png">
+              <span>⬇️ Download Photo</span>
+            </a>
+          </div>
+        </div>
+
+
+
+      </div>
+
+      <!-- End of Surprise Photo Celebration Sticker GIF (Shown at the very end) -->
+      <div class="modal-gif-container" id="modal-gif-container" style="display: none; margin-top: 1.5rem;">
+        <!-- REPLACE THE SRC BELOW WITH YOUR OWN CUTE STICKER GIF -->
+        <img src="assets/images/bubu dudu.gif" alt="Cute Sticker GIF" class="celebration-gif-img">
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Modal -->
+  <div id="admin-modal" class="modal">
+    <div class="modal-overlay" id="admin-overlay-close"></div>
+    <div class="modal-content" style="max-height: 90vh; overflow-y: auto;">
+      <button class="close-modal-btn" id="close-admin-btn">×</button>
+      <h2>Setup Love Letter</h2>
+      <p style="margin-bottom: 1rem; color: var(--light-gray);">Fill in the details to customize this letter. Once
+        saved, you will get a unique link to send.</p>
+
+      <div class="admin-form" style="display: flex; flex-direction: column; gap: 15px; text-align: left;">
+
+        <div style="display: flex; flex-direction: column;">
+          <label style="font-weight: 600; margin-bottom: 5px;">Greeting (e.g., To my Love)</label>
+          <input type="text" id="admin-greeting" class="admin-input" placeholder="My Dearest..."
+            style="padding: 10px; border-radius: 8px; border: 2px solid #ddd; width: 100%;">
+        </div>
+
+        <div style="display: flex; flex-direction: column;">
+          <label style="font-weight: 600; margin-bottom: 5px;">Letter Body (Paragraphs separated by enter)</label>
+          <textarea id="admin-body" class="admin-input" rows="10" placeholder="Write your letter here..."
+            style="padding: 10px; border-radius: 8px; border: 2px solid #ddd; width: 100%; min-height: 200px; resize: vertical;"></textarea>
+        </div>
+
+        <div style="display: flex; flex-direction: column;">
+          <label style="font-weight: 600; margin-bottom: 5px;">Letter Sign-off / Closing (e.g., Yours truly,)</label>
+          <input type="text" id="admin-closing" class="admin-input" placeholder="With all my love and a million hugs,"
+            style="padding: 10px; border-radius: 8px; border: 2px solid #ddd; width: 100%;">
+        </div>
+
+        <div style="display: flex; flex-direction: column;">
+          <label style="font-weight: 600; margin-bottom: 5px;">Signature / Name (e.g., Yours ❤️)</label>
+          <input type="text" id="admin-signature" class="admin-input" placeholder="Yours ❤️"
+            style="padding: 10px; border-radius: 8px; border: 2px solid #ddd; width: 100%;">
+        </div>
+
+        <div
+          style="display: flex; flex-direction: column; padding: 10px; background: #fff5f5; border-radius: 8px; border: 1px dashed #ffb3c6;">
+          <label style="font-weight: 600; margin-bottom: 5px; color: #d6336c;">📸 Photo 1 (Surprise Photo)</label>
+          <input type="file" id="admin-photo1" accept="image/*" class="admin-input" style="padding: 5px;">
+        </div>
+
+
+
+
+        <div style="display: flex; gap: 10px; margin-top: 1rem; width: 100%;">
+          <button class="action-btn" id="admin-save-btn" style="flex: 1; padding: 12px; font-weight: bold;">💾 Cloud
+            Save (With Files)</button>
+          <button class="action-btn" id="admin-fallback-btn"
+            style="flex: 1; padding: 12px; font-weight: bold; background: var(--gold-accent, #e5b85a); border-color: var(--gold-accent, #e5b85a);">⚡
+            Instant Save (No Database)</button>
+        </div>
+        <p id="admin-status"
+          style="margin-top: 10px; font-weight: bold; color: var(--primary-text); text-align: center; line-height: 1.4;">
+        </p>
+
+        <div id="admin-link-container"
+          style="display: none; margin-top: 15px; padding: 15px; background: #fff5f5; border-radius: 12px; border: 1px solid #ffccd5;">
+
+          <div id="admin-link-success-section">
+            <p style="font-size: 0.95rem; margin-bottom: 5px; color: #28a745; font-weight: bold;">✅ Saved to Cloud
+              Database! Share this link:</p>
+            <input type="text" id="admin-generated-link" readonly
+              style="width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #ccc; margin-bottom: 10px; font-family: monospace; font-size: 0.85rem;"
+              onclick="this.select()">
+          </div>
+
+          <div id="admin-link-fallback-section"
+            style="margin-top: 10px; border-top: 1px dashed #ccc; padding-top: 10px;">
+            <p style="font-size: 0.95rem; margin-bottom: 5px; color: #b7791f; font-weight: bold;">⚡ Database-Free Link
+              (Instant & Offline-Safe):</p>
+            <p style="font-size: 0.8rem; color: #666; margin-bottom: 8px; line-height: 1.3;">Contains your text/lyrics
+              in the link itself! Works instantly without database setup.</p>
+            <input type="text" id="admin-fallback-link" readonly
+              style="width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #ccc; margin-bottom: 10px; font-family: monospace; font-size: 0.85rem;"
+              onclick="this.select()">
+          </div>
+
+          <button id="admin-preview-btn" class="action-btn"
+            style="width: 100%; font-size: 0.9rem; padding: 0.6rem; margin-top: 5px;">👀 Preview Letter Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Script logic -->
+</body>
+
+</html>
